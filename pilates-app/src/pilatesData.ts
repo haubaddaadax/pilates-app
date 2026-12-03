@@ -12,6 +12,7 @@ export interface PilatesLesson {
   focusMuscles: string;
   cues: string[];
   accentGradient: string;
+  coverImage?: string;
   isFromServer?: boolean;
   serverLessonId?: string;
 }
@@ -41,6 +42,7 @@ export const DEMO_PILATES_LESSONS: PilatesLesson[] = [
       '每吸气 5 拍、呼气 5 拍，保持核心稳定不耸肩',
     ],
     accentGradient: 'linear-gradient(145deg, #272d3a 0%, #14171f 100%)',
+    coverImage: '/cards/card_1.jpg',
   },
   {
     id: 'swan-posture',
@@ -58,6 +60,7 @@ export const DEMO_PILATES_LESSONS: PilatesLesson[] = [
       '呼气缓慢回落，感受背部肌群控制感',
     ],
     accentGradient: 'linear-gradient(145deg, #2c3545 0%, #181d27 100%)',
+    coverImage: '/cards/card_2.jpg',
   },
   {
     id: 'spine-twist',
@@ -75,6 +78,7 @@ export const DEMO_PILATES_LESSONS: PilatesLesson[] = [
       '保持双侧坐骨均匀压实地面，骨盆不跟随转动',
     ],
     accentGradient: 'linear-gradient(145deg, #1f2937 0%, #111827 100%)',
+    coverImage: '/cards/card_3.jpg',
   },
   {
     id: 'pelvic-curl',
@@ -92,5 +96,6 @@ export const DEMO_PILATES_LESSONS: PilatesLesson[] = [
       '吸气停留，呼气从胸椎开始一节节像珍珠项链般落回',
     ],
     accentGradient: 'linear-gradient(145deg, #33292a 0%, #191518 100%)',
+    coverImage: '/cards/card_4.jpg',
   },
 ];

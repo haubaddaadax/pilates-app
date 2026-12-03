@@ -701,7 +701,9 @@ export default function App() {
                 style={{
                   borderRadius: 26,
                   padding: 18,
-                  background: selectedLesson.accentGradient,
+                  background: selectedLesson.coverImage
+                    ? `linear-gradient(180deg, rgba(17,24,39,0.22) 0%, rgba(17,24,39,0.78) 100%), url(${selectedLesson.coverImage}) center/cover no-repeat`
+                    : selectedLesson.accentGradient,
                   color: '#ffffff',
                   boxShadow: 'var(--shadow-md)',
                   display: 'flex',
@@ -784,8 +786,10 @@ export default function App() {
                   style={{
                     borderRadius: 22,
                     padding: 14,
-                    minHeight: 134,
-                    background: lesson.accentGradient,
+                    minHeight: 148,
+                    background: lesson.coverImage
+                      ? `linear-gradient(180deg, rgba(17,24,39,0.16) 0%, rgba(17,24,39,0.82) 100%), url(${lesson.coverImage}) center/cover no-repeat`
+                      : lesson.accentGradient,
                     color: '#ffffff',
                     display: 'flex',
                     flexDirection: 'column',
