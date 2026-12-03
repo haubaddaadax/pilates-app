@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.vite/
+*.log
+.DS_Store
+
+# 敏感密钥与本地数据库/视频存储（严禁上传）
+server/.env
+server/storage/
+*.db
+*.db-shm
+*.db-wal
+
+# 原生构建缓存
+pilates-app/android/build/
+pilates-app/android/app/build/
+pilates-app/android/.gradle/
+pilates-app/apk/
+app/android/

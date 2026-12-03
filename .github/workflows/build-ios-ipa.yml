@@ -1,0 +1,61 @@
+name: Build Pilates iOS IPA (Student & Coach)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'pilates-app/**'
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+    strategy:
+      matrix:
+        include:
+          - role: student
+            app_id: com.pilates.flow.student
+            app_name: Pilates 学生端
+            ipa_name: pilates-student-unsigned.ipa
+          - role: coach
+            app_id: com.pilates.flow.coach
+            app_name: Pilates 老师端
+            ipa_name: pilates-coach-unsigned.ipa
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies and build web bundle
+        working-directory: pilates-app
+        env:
+          VITE_APP_ROLE: ${{ matrix.role }}
+          CAP_ROLE: ${{ matrix.role }}
+        run: |
+          npm ci || npm install
+          npm run build
+          npx cap sync ios
+
+      - name: Update Bundle ID & Display Name
+        working-directory: pilates-app/ios/App
+        run: |
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName '${{ matrix.app_name }}'" App/Info.plist || true
+          sed -i '' "s/com.pilates.flow.student/${{ matrix.app_id }}/g" App.xcodeproj/project.pbxproj
+
+      - name: Build unsigned IPA with xcodebuild
+        working-directory: pilates-app/ios/App
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build CONFIGURATION_BUILD_DIR=build/Release-iphoneos
+          mkdir -p Payload
+          cp -R build/Release-iphoneos/App.app Payload/
+          zip -r "${{ matrix.ipa_name }}" Payload
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.ipa_name }}
+          path: pilates-app/ios/App/${{ matrix.ipa_name }}

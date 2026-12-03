@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Pilates 老师端</string>
+    <string name="title_activity_main">Pilates 老师端</string>
+    <string name="package_name">com.pilates.flow.coach</string>
+    <string name="custom_url_scheme">com.pilates.flow.coach</string>
+</resources>

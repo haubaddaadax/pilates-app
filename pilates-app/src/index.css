@@ -1,0 +1,347 @@
+:root {
+  --bg-canvas: #f6f7f9;
+  --glow-peach: rgba(255, 138, 61, 0.16);
+  --glow-ice: rgba(125, 179, 219, 0.14);
+  --surface-card: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.82);
+  --surface-muted: #eef0f4;
+  --border-subtle: rgba(17, 24, 39, 0.07);
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --accent-orange: #ff6b00;
+  --accent-orange-soft: rgba(255, 107, 0, 0.12);
+  --accent-gradient: linear-gradient(135deg, #ff7e1f 0%, #ff5500 100%);
+  --accent-dark: #111827;
+  --shadow-sm: 0 4px 14px rgba(17, 24, 39, 0.04);
+  --shadow-md: 0 12px 30px rgba(17, 24, 39, 0.07);
+  --shadow-float: 0 18px 42px rgba(17, 24, 39, 0.13);
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pilates-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 14% 6%, var(--glow-peach) 0%, transparent 45%),
+    radial-gradient(circle at 88% 12%, var(--glow-ice) 0%, transparent 42%),
+    var(--bg-canvas);
+  overflow: hidden;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.glass-card {
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shadow-sm);
+}
+
+.solid-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.interactive-pill {
+  cursor: pointer;
+  transition:
+    transform 0.22s var(--ease-spring),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.interactive-pill:active {
+  transform: scale(0.95);
+}
+
+/* @starting-style 入场动效 */
+.reveal-card {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  transition:
+    opacity 0.34s var(--ease-spring),
+    translate 0.34s var(--ease-spring),
+    scale 0.34s var(--ease-spring);
+}
+
+@starting-style {
+  .reveal-card {
+    opacity: 0;
+    translate: 0 18px;
+    scale: 0.97;
+  }
+}
+
+/* Ask AI 胶囊条 */
+.ask-ai-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 6px;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), box-shadow 0.2s ease;
+}
+.ask-ai-bar:active {
+  transform: scale(0.98);
+}
+
+.ai-orb {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, #ffb36b 0%, #ff6b00 58%, #d9480f 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 16px;
+  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.32);
+  flex-shrink: 0;
+}
+
+/* Swipe to Start 滑动开始按钮 */
+.swipe-track {
+  position: relative;
+  height: 46px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  box-shadow: 0 8px 20px rgba(255, 107, 0, 0.28);
+}
+
+.swipe-thumb {
+  position: absolute;
+  left: 4px;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--accent-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  cursor: grab;
+  transition: transform 0.22s var(--ease-spring);
+}
+.swipe-thumb.is-dragging {
+  transition: none;
+  cursor: grabbing;
+}
+
+/* 普拉提呼吸节拍圆环 */
+.breath-ring {
+  width: 176px;
+  height: 176px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 107, 0, 0.24) 0%, rgba(255, 107, 0, 0.06) 65%, transparent 100%);
+  border: 2px solid rgba(255, 107, 0, 0.36);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 1.2s var(--ease-spring), box-shadow 1.2s ease;
+}
+
+/* 三段式底部悬浮药丸导航（图 1） */
+.floating-dock-wrap {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.dock-side-btn {
+  pointer-events: auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: var(--shadow-float);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
+}
+.dock-side-btn:active {
+  transform: scale(0.92);
+}
+.dock-side-btn.is-active {
+  background: var(--accent-dark);
+  color: #ffffff;
+}
+
+.floating-dock {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shadow-float);
+}
+
+.dock-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 9px 15px;
+  font-size: 12px;
+  font-weight: 600;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease-spring),
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
+.dock-tab-btn:active {
+  transform: scale(0.94);
+}
+.dock-tab-btn.is-active {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(255, 107, 0, 0.28);
+}
+
+.dock-ai-fab {
+  pointer-events: auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 18px;
+  border: none;
+  background: var(--accent-gradient);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  box-shadow: 0 10px 24px rgba(255, 107, 0, 0.36);
+  cursor: pointer;
+  transition: transform 0.22s var(--ease-spring), box-shadow 0.22s ease;
+}
+.dock-ai-fab:active {
+  transform: scale(0.92);
+}
+.dock-ai-fab.is-active {
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.28), 0 10px 24px rgba(255, 107, 0, 0.42);
+}
+
+/* Same-document View Transitions */
+.tab-stage {
+  view-transition-name: pilates-stage;
+}
+
+::view-transition-old(pilates-stage) {
+  animation: pageOut 0.16s ease-out both;
+}
+::view-transition-new(pilates-stage) {
+  animation: pageIn 0.26s var(--ease-spring) both;
+}
+
+@keyframes pageOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(6px); }
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-card {
+    translate: none;
+    scale: none;
+    transition-duration: 0.1s;
+  }
+  @starting-style {
+    .reveal-card {
+      translate: none;
+      scale: none;
+    }
+  }
+  .interactive-pill:active,
+  .dock-side-btn:active,
+  .dock-tab-btn:active,
+  .dock-ai-fab:active,
+  .ask-ai-bar:active {
+    transform: none;
+  }
+  .breath-ring {
+    transition: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
