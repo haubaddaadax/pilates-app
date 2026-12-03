@@ -16,11 +16,20 @@ const BUILD_ROLE: AppRole =
 function getDefaultApiBase(): string {
   const saved = localStorage.getItem('pilates_api_base');
   if (saved) return saved;
-  if (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
-    return window.location.port === '5174' ? '' : 'http://10.0.2.2:3001';
+  if (typeof window !== 'undefined') {
+    if (window.location.protocol === 'capacitor:' || window.location.protocol === 'file:') {
+      return 'http://10.0.2.2:3001';
+    }
+    // 浏览器 / iOS PWA 直接同源请求 /api/...
+    return '';
   }
-  return 'http://10.0.2.2:3001';
+  return '';
 }
+
+const assetUrl = (relPath: string) => {
+  const base = import.meta.env.BASE_URL || '/';
+  return `${base.replace(/\/$/, '')}/${relPath.replace(/^\//, '')}`;
+};
 
 type ServerUser = {
   id: string;
@@ -528,7 +537,7 @@ export default function App() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <img
-                  src="/logo.jpg"
+                  src={assetUrl('logo.jpg')}
                   alt="Pilates Logo"
                   style={{ width: 44, height: 44, borderRadius: 999, objectFit: 'cover', border: '2px solid #ffffff', boxShadow: 'var(--shadow-sm)' }}
                 />
@@ -702,7 +711,7 @@ export default function App() {
                   borderRadius: 26,
                   padding: 18,
                   background: selectedLesson.coverImage
-                    ? `linear-gradient(180deg, rgba(17,24,39,0.22) 0%, rgba(17,24,39,0.78) 100%), url(${selectedLesson.coverImage}) center/cover no-repeat`
+                    ? `linear-gradient(180deg, rgba(17,24,39,0.22) 0%, rgba(17,24,39,0.78) 100%), url(${assetUrl(selectedLesson.coverImage)}) center/cover no-repeat`
                     : selectedLesson.accentGradient,
                   color: '#ffffff',
                   boxShadow: 'var(--shadow-md)',
@@ -788,7 +797,7 @@ export default function App() {
                     padding: 14,
                     minHeight: 148,
                     background: lesson.coverImage
-                      ? `linear-gradient(180deg, rgba(17,24,39,0.16) 0%, rgba(17,24,39,0.82) 100%), url(${lesson.coverImage}) center/cover no-repeat`
+                      ? `linear-gradient(180deg, rgba(17,24,39,0.16) 0%, rgba(17,24,39,0.82) 100%), url(${assetUrl(lesson.coverImage)}) center/cover no-repeat`
                       : lesson.accentGradient,
                     color: '#ffffff',
                     display: 'flex',
