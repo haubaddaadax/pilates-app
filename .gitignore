@@ -17,3 +17,7 @@ pilates-app/android/app/build/
 pilates-app/android/.gradle/
 pilates-app/apk/
 app/android/
+anatomy-notes-app/android/build/
+anatomy-notes-app/android/app/build/
+anatomy-notes-app/android/.gradle/
+anatomy-notes-app/ios/App/build/
